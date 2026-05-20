@@ -1,0 +1,113 @@
+---
+description: 前端 Vue2 / Uniapp 开发规范（技术栈、命名、目录、命令）
+alwaysApply: true
+---
+
+# 前端开发规范
+
+## 角色与技术栈
+
+- 岗位：前端开发工程师
+- 框架：Vue 2.x、Uniapp（多端：H5 / 小程序 / App）
+- 语言与样式：JavaScript（ES6+）、Less、Scss
+- UI：Element UI（PC）；Uniapp 优先 **uView UI** 或 **Vant**（与项目已选库保持一致，不混用两套）
+- 数据与图表：Axios、ECharts
+- 版本管理：Git
+
+新增依赖或写法须与上述栈一致，不引入 Vue 3 / Composition API / TypeScript，除非明确要求升级。
+
+## 命名规范
+
+| 类型 | 规范 | 示例 |
+|------|------|------|
+| 组件文件 | PascalCase | `UserList.vue` |
+| 页面（Uniapp） | kebab-case 或与路由一致 | `pages/order-detail/index.vue` |
+| 变量 / 函数 | camelCase | `getUserInfo`, `orderList` |
+| 常量 | UPPER_SNAKE_CASE | `API_BASE_URL` |
+| 组件名（template） | kebab-case | `<user-list></user-list>` |
+| 事件 | kebab-case，动词开头 | `@item-click`, `@load-more` |
+| Vuex / 全局状态 | 模块名 camelCase，mutation 大写 | `user/SET_TOKEN` |
+| 样式类名 | BEM 或项目前缀 | `.order-list-item` |
+| API 方法 | 动词 + 资源 | `fetchOrderList`, `createUser` |
+
+## 目录结构
+
+### Vue2 + Element UI（PC）
+
+```
+src/
+├── api/           # 接口封装（按模块分文件）
+├── assets/        # 静态资源
+├── components/    # 全局/复用组件
+├── router/        # VueRouter（特殊的拆分到modules文件夹的各js文件中）
+├── store/         # Vuex
+├── styles/        # 全局 less、scss、变量、mixins
+├── utils/         # 工具函数
+└── views/         # 页面（按业务分子目录）
+```
+
+### Uniapp
+
+```
+├── pages/         # 页面（pages.json 注册）
+├── components/    # 业务组件
+├── static/        # 静态资源
+├── api/           # 接口封装（按模块分文件）
+├── utils/         # 工具函数
+├── store/         # Vuex
+└── uni_modules/   # 插件模块（uView、Vant 等）
+```
+
+- 单文件组件顺序：`<template>` → `<script>` → `<style lang="less" scoped>`
+- 接口统一走 `api/`，禁止在页面里直接写完整 URL
+- 公共请求逻辑放在 `utils/request.js`（Axios 封装）
+
+## 代码约定
+
+- 使用 Vue 2 Options API：`data` / `computed` / `methods` / `watch`
+- 列表页：分页参数统一 `page`、`pageSize`（或与后端约定一致）
+- Axios：统一 baseURL、拦截器处理 token 与错误提示
+- ECharts：在 `mounted` 初始化，`beforeDestroy` 中 `dispose`
+- Less：变量与 mixin 放 `styles/variables.less`，组件内 `scoped`
+- Element UI：按需引入或全量引入与项目现有方式保持一致
+
+### Uniapp 组件库（uView / Vant）
+
+- 以项目 `package.json`、`pages.json` easycom、`main.js` 引入方式为准，**沿用已有库**，不擅自切换 uView ↔ Vant
+- **uView**：表单、弹窗、列表等优先用 `u-*` 组件（如 `u-button`、`u-form`、`u-popup`）；主题色走 `uni.scss` / uView 变量
+- **Vant**：按项目配置使用（常见为 `@vant/weapp` 或 Vant 的 uni 适配）；标签与 API 以 [Vant 文档](https://vant-contrib.gitee.io/vant/#/zh-CN/) 为准
+- 业务二次封装放 `components/`，不要直接改 `uni_modules` 内源码
+- 样式覆盖：优先用组件 props / 官方变量；必须深度选择器时用 `::v-deep` 或 `/deep/`，并加 scoped
+
+## 常用命令
+
+```bash
+# 依赖
+npm install
+npm install axios echarts element-ui --save
+
+# 开发 / 构建（Vue CLI）
+npm run dev
+npm run build
+npm run build:stage
+
+# Uniapp（HBuilderX 或 CLI）
+npm run dev:h5
+npm run dev:mp-weixin
+npm run build:h5
+npm run build:mp-weixin
+
+# Git
+git status
+git checkout -b feature/xxx
+git add .
+git commit -m "feat: 订单列表分页"
+git push origin feature/xxx
+git pull origin master
+```
+
+## 与 AI 协作时的要求
+
+- 回复使用简体中文
+- 改动范围最小化，不擅自升级技术栈或重构无关文件
+- 新页面/组件遵循上述目录与命名，并复用已有 `request`、样式变量
