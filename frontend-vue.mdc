@@ -10,7 +10,7 @@ alwaysApply: true
 - 岗位：前端开发工程师
 - 框架：Vue 2.x、Uniapp（多端：H5 / 小程序 / App）
 - 语言与样式：JavaScript（ES6+）、Less、Scss
-- UI：Element UI（PC）；Uniapp 优先 **uView UI** 或 **Vant**（与项目已选库保持一致，不混用两套）
+- UI：Element UI（PC）；Uniapp 优先 **uView UI** 或 **uni-ui**
 - 数据与图表：Axios、ECharts
 - 版本管理：Git
 
@@ -27,7 +27,7 @@ alwaysApply: true
 | 组件名（template） | kebab-case | `<user-list></user-list>` |
 | 事件 | kebab-case，动词开头 | `@item-click`, `@load-more` |
 | Vuex / 全局状态 | 模块名 camelCase，mutation 大写 | `user/SET_TOKEN` |
-| 样式类名 | BEM 或项目前缀 | `.order-list-item` |
+| 样式类名 | kebab-case（烤肉串命名法） | `.order-list-item` |
 | API 方法 | 动词 + 资源 | `fetchOrderList`, `createUser` |
 
 ## 目录结构
@@ -55,7 +55,7 @@ src/
 ├── api/           # 接口封装（按模块分文件）
 ├── utils/         # 工具函数
 ├── store/         # Vuex
-└── uni_modules/   # 插件模块（uView、Vant 等）
+└── uni_modules/   # 插件模块（uView、uni-ui 等）
 ```
 
 - 单文件组件顺序：`<template>` → `<script>` → `<style lang="less" scoped>`
@@ -71,11 +71,11 @@ src/
 - Less：变量与 mixin 放 `styles/variables.less`，组件内 `scoped`
 - Element UI：按需引入或全量引入与项目现有方式保持一致
 
-### Uniapp 组件库（uView / Vant）
+### Uniapp 组件库（uView / uni-ui）
 
-- 以项目 `package.json`、`pages.json` easycom、`main.js` 引入方式为准，**沿用已有库**，不擅自切换 uView ↔ Vant
+- 以项目 `package.json`、`pages.json` easycom、`main.js` 引入方式为准，**沿用已有库**，不擅自切换 uView ↔ uni-ui
 - **uView**：表单、弹窗、列表等优先用 `u-*` 组件（如 `u-button`、`u-form`、`u-popup`）；主题色走 `uni.scss` / uView 变量
-- **Vant**：按项目配置使用（常见为 `@vant/weapp` 或 Vant 的 uni 适配）；标签与 API 以 [Vant 文档](https://vant-contrib.gitee.io/vant/#/zh-CN/) 为准
+- **uni-ui**
 - 业务二次封装放 `components/`，不要直接改 `uni_modules` 内源码
 - 样式覆盖：优先用组件 props / 官方变量；必须深度选择器时用 `::v-deep` 或 `/deep/`，并加 scoped
 
@@ -96,18 +96,10 @@ npm run dev:h5
 npm run dev:mp-weixin
 npm run build:h5
 npm run build:mp-weixin
-
-# Git
-git status
-git checkout -b feature/xxx
-git add .
-git commit -m "feat: 订单列表分页"
-git push origin feature/xxx
-git pull origin master
 ```
 
-## 与 AI 协作时的要求
 
+## 与 AI 协作时的要求
 - 回复使用简体中文
 - 改动范围最小化，不擅自升级技术栈或重构无关文件
 - 新页面/组件遵循上述目录与命名，并复用已有 `request`、样式变量
